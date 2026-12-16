@@ -17,6 +17,13 @@ from research_kit.site_files import load_config, load_pages
 from research_kit.topic_files import init_topic
 
 ROOT = Path(__file__).parent.parent
+
+# These tests set up a copy of research-kit itself. In a topic repo made from it there's no
+# unprepared template to copy, so they skip there.
+IS_TOPIC = (
+    (ROOT / "docs" / "PROGRESS.md").read_text(encoding="utf-8").startswith("# Research ledger")
+)
+template_only = pytest.mark.skipif(IS_TOPIC, reason="tests research-kit itself, not a topic repo")
 TOPIC = Topic(
     title="Flexibility",
     question="I think I should get more physically flexible",
@@ -29,13 +36,14 @@ TOPIC = Topic(
 def copy_template(tmp_path: Path) -> Path:
     root = tmp_path / "research-flexibility"
     root.mkdir()
-    for name in ("mkdocs.yml", "README.md", "RULES.md"):
+    for name in ("mkdocs.yml", "README.md", "RULES.md", "CLAUDE.md"):
         shutil.copy(ROOT / name, root / name)
     for folder in ("research", "snippets", "overrides", "docs"):
         shutil.copytree(ROOT / folder, root / folder)
     return root
 
 
+@template_only
 def test_init_topic_makes_a_blank_site_that_passes(tmp_path: Path) -> None:
     root = copy_template(tmp_path)
     init_topic(root, TOPIC)
@@ -47,8 +55,13 @@ def test_init_topic_makes_a_blank_site_that_passes(tmp_path: Path) -> None:
     assert research.get("repo") == "https://github.com/example/research-flexibility"
     assert research.get("stale") is False
     assert not list((root / "research" / "sources").glob("lin-*.md"))
+    claude = (root / "CLAUDE.md").read_text(encoding="utf-8")
+    assert claude.startswith("# Research: Flexibility")
+    assert "research-partner" in claude
+    assert "# Project instructions" in claude  # research-kit's conventions are kept below
 
 
+@template_only
 def test_init_topic_sheds_research_kits_story_but_keeps_its_rules(tmp_path: Path) -> None:
     root = copy_template(tmp_path)
     init_topic(root, TOPIC)
@@ -62,6 +75,7 @@ def test_init_topic_sheds_research_kits_story_but_keeps_its_rules(tmp_path: Path
     )
 
 
+@template_only
 def test_init_topic_runs_once(tmp_path: Path) -> None:
     root = copy_template(tmp_path)
     init_topic(root, TOPIC)

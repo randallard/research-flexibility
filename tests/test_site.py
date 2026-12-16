@@ -66,9 +66,10 @@ def test_a_complete_site_passes() -> None:
     assert site() == []
 
 
-def test_the_template_skeleton_passes() -> None:
+def test_this_repos_site_passes() -> None:
+    """research-kit's example, or a topic repo's own research: either must pass, today."""
     config = load_config(ROOT)
-    assert [str(p) for p in check_site(config, load_pages(ROOT, config), TODAY)] == []
+    assert [str(p) for p in check_site(config, load_pages(ROOT, config), date.today())] == []
 
 
 def test_a_finding_without_a_source_fails() -> None:
@@ -123,7 +124,13 @@ def test_a_build_effort_needs_sector_and_security_pages() -> None:
 
 
 def test_settings_are_checked() -> None:
-    research = {"kind": "opinion", "question": "", "last_reviewed": "soon", "related": "x"}
+    research = {
+        "kind": "opinion",
+        "question": "",
+        "last_reviewed": "soon",
+        "related": "x",
+        "notice": ["not", "text"],
+    }
     problems = " ".join(site(config={"extra": {"research": research}}))
     for expected in (
         "kind must be",
@@ -131,6 +138,7 @@ def test_settings_are_checked() -> None:
         "last_reviewed",
         "review_banner",
         "stale",
+        "notice",
         "list",
     ):
         assert expected in problems

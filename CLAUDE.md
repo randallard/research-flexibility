@@ -1,3 +1,15 @@
+# Research: Flexibility
+
+**This repo is one research effort, made from research-kit.** For any research work, use the
+`research-partner` skill (`.claude/skills/research-partner/SKILL.md`): it starts by reading
+`RULES.md` and the ledger, `docs/PROGRESS.md`, and carries on from there. "Let's carry on" is
+enough to resume.
+
+The rest of this file is research-kit's conventions for the code in `src/`, which a research
+session rarely needs.
+
+---
+
 # Project instructions
 
 Scaffolded from `cr-ci-cd-rust-typescript-template`.

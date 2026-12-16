@@ -1,8 +1,8 @@
 # The research site (ADR-0004, ADR-0020). Built with `zensical build --strict`; kept to
 # what Material for MkDocs also reads, so `mkdocs build --strict` stays a fallback.
-site_name: "Research: example topic"
-site_description: "Replace with one line on what this research is about."
-site_url: https://example.github.io/research-example/
+site_name: "Research: Flexibility"
+site_description: "I think I should get more physically flexible"
+site_url: https://randallard.github.io/research-flexibility/
 docs_dir: research
 site_dir: _site
 strict: true
@@ -56,11 +56,13 @@ nav:
 extra:
   research:
     kind: evidence # evidence | build (ADR-0012); build efforts also need sector.md and security.md
-    question: "Replace with the question, in the person's own words."
-    last_reviewed: "2026-12-15" # quoted: Zensical rejects a YAML date here; set at each review; the six-month reminder counts from here
+    question: "I think I should get more physically flexible"
+    last_reviewed: "2026-12-16" # quoted: Zensical rejects a YAML date here; set at each review; the six-month reminder counts from here
     review_banner: true # show "last reviewed" and the invitation to contribute once the site is stale (ADR-0021)
     stale: false # leave false: CI sets it at build time (`research-kit review stamp`), six months after last_reviewed
     kit: https://github.com/randallard/research-kit
-    repo: "https://github.com/randallard/research-kit" # this site's repo, for the banner's "how to contribute"; "" falls back to kit
+    # A standing notice on every page, followed by "Issues and pull requests are welcome"; "" for none.
+    notice: "This site and research-kit, the system behind it, are new and still being verified."
+    repo: "https://github.com/randallard/research-flexibility" # this site's repo, for the banner's "how to contribute"; "" falls back to kit
     related: [] # other research sites: - {title: ..., url: ...}
     used_for: [] # where this research is used: - {title: ..., url: ...}
