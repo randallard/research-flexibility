@@ -1,0 +1,36 @@
+{#- The review banner (ADR-0021) and the source facts box. Reads only config.extra and
+    page front matter: Zensical's MiniJinja templates can't call Python (ADR-0020). -#}
+{% extends "base.html" %}
+
+{#- The banner shows only once the site is stale (ADR-0021). CI sets `stale` at build time from
+    last_reviewed (`research-kit review stamp`), because a template can't read today's date. -#}
+{% block announce %}
+  {%- set r = config.extra.research -%}
+  {%- if r and r.review_banner and r.stale -%}
+    {%- set repo = r.repo if r.repo else r.kit -%}
+    Last reviewed {{ r.last_reviewed }}, more than six months ago, so some of this may be out of
+    date. Know something newer?
+    <a href="{{ repo }}/blob/main/CONTRIBUTING.md">How to contribute</a> ·
+    <a href="{{ r.kit }}/blob/main/docs/walkthrough.md">How this research is done</a>
+  {%- endif -%}
+{% endblock %}
+
+{% block content %}
+  {%- if page.meta and page.meta.source -%}
+    {%- set s = page.meta.source -%}
+    <aside class="admonition info" aria-label="About this source">
+      <p class="admonition-title">About this source</p>
+      <dl>
+        <dt>Link</dt><dd><a href="{{ s.link }}">{{ s.link }}</a></dd>
+        <dt>Authors</dt><dd>{{ s.authors }} ({{ s.year }}), {{ s.venue }}</dd>
+        <dt>Kind and design</dt><dd>{{ s.kind }}, {{ s.design }}</dd>
+        <dt>Rating</dt><dd>{{ s.rating }}</dd>
+        <dt>Retraction</dt><dd>{{ s.retraction }}</dd>
+        <dt>Funding</dt><dd>{{ s.funding }}</dd>
+        <dt>Conflicts</dt><dd>{{ s.conflicts }}</dd>
+        <dt>Checked</dt><dd>{{ s.checked }}</dd>
+      </dl>
+    </aside>
+  {%- endif -%}
+  {{ super() }}
+{% endblock %}
